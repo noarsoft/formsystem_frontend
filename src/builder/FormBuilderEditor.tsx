@@ -1,36 +1,56 @@
 import { useState } from 'react'
-import type { FormDocument, FormData, ControlConfig } from '../componenets/libs/controlTypes'
+import { children, getAt, samePath, updateAt } from '../componenets/libs/controlTree'
+import type { FormDocument, FormData } from '../componenets/libs/controlTypes'
 import FormBuilder from '../componenets/libs/Formbuilder'
+import SchemaPanel from '../demo/SchemaPanel'
 import ControlPalette from './components/ControlPalette'
-import GridCanvas from './components/GridCanvas'
+import DesignCanvas from './components/DesignCanvas'
 import PropertyPanel from './components/PropertyPanel'
+import type { GridContext } from './components/PropertyPanel'
+import TreePanel from './components/TreePanel'
 import './builder.css'
 
 interface FormBuilderEditorProps {
   initialForm?: FormDocument
   initialData?: FormData
   onSave?: (form: FormDocument, data: FormData) => void
+  // Shows a back button; it receives the current form and data so nothing is lost.
+  onBack?: (form: FormDocument, data: FormData) => void
 }
 
-export default function FormBuilderEditor({ 
-  initialForm, 
+export default function FormBuilderEditor({
+  initialForm,
   initialData,
-  onSave 
+  onSave,
+  onBack,
 }: FormBuilderEditorProps) {
   const [form, setForm] = useState<FormDocument>(initialForm || {
-    controls: [{
-      id: 'main_grid',
-      type: 'grid',
-      columns: 2,
-      rows: 3,
-      controls: []
-    }]
+    controls: [{ type: 'form', id: 'form', name: 'ฟอร์มใหม่', controls: [] }],
   })
-  
+
   const [data, setData] = useState<FormData>(initialData || {})
-  const [selectedControl, setSelectedControl] = useState<ControlConfig | null>(null)
-  const [mode, setMode] = useState<'design' | 'preview'>('design')
-  const [draggedControlType, setDraggedControlType] = useState<string | null>(null)
+  // The selected control, as indexes through the nested `controls` (see controlTree.ts).
+  const [selectedPath, setSelectedPath] = useState<number[] | null>(null)
+  const [mode, setMode] = useState<'design' | 'preview' | 'json'>('design')
+  const [side, setSide] = useState<'controls' | 'tree'>('controls')
+
+  const root = form.controls[0]
+  const rootKey = root?.type === 'form' ? root.id : undefined
+
+  const selected = selectedPath ? getAt(form.controls, selectedPath) : undefined
+
+  // When the selected control sits in a grid, its position is editable and checked against the grid.
+  let gridContext: GridContext | undefined
+  if (selectedPath && selectedPath.length > 1) {
+    const parent = getAt(form.controls, selectedPath.slice(0, -1))
+    if (parent?.type === 'grid') {
+      gridContext = {
+        columns: parent.columns,
+        rows: parent.rows,
+        others: children(parent).filter((_, index) => index !== selectedPath[selectedPath.length - 1]),
+      }
+    }
+  }
 
   const handleSave = () => {
     if (onSave) {
@@ -54,7 +74,21 @@ export default function FormBuilderEditor({
     <div className="form-builder-editor">
       {/* Header */}
       <div className="builder-header">
-        <h1 className="h4 mb-0">Form Builder</h1>
+        <div className="d-flex align-items-center gap-3">
+          {onBack && (
+            <button type="button" className="btn btn-sm btn-outline-secondary" onClick={() => onBack(form, data)}>
+              ← กลับไปโมดูล
+            </button>
+          )}
+          <h1 className="h4 mb-0">
+            Form Builder
+            {root?.type === 'form' && (
+              <span className="fs-6 text-body-secondary ms-2">
+                {root.name} <code>{root.id}</code>
+              </span>
+            )}
+          </h1>
+        </div>
         <div className="builder-actions">
           <div className="btn-group" role="group">
             <button
@@ -70,6 +104,13 @@ export default function FormBuilderEditor({
               onClick={() => setMode('preview')}
             >
               <span className="me-1">👁️</span> ดูตัวอย่าง
+            </button>
+            <button
+              type="button"
+              className={`btn btn-sm ${mode === 'json' ? 'btn-primary' : 'btn-outline-primary'}`}
+              onClick={() => setMode('json')}
+            >
+              <span className="me-1">{'{ }'}</span> JSON
             </button>
           </div>
           <button
@@ -95,92 +136,60 @@ export default function FormBuilderEditor({
           <>
             {/* Left Sidebar - Control Palette */}
             <aside className="builder-sidebar">
-              <ControlPalette
-                onDragStart={(controlType) => setDraggedControlType(controlType)}
-                onDragEnd={() => setDraggedControlType(null)}
-              />
+              <div className="btn-group btn-group-sm w-100 mb-3" role="group" aria-label="แผงด้านซ้าย">
+                <button
+                  type="button"
+                  className={`btn ${side === 'controls' ? 'btn-secondary' : 'btn-outline-secondary'}`}
+                  onClick={() => setSide('controls')}
+                >
+                  Controls
+                </button>
+                <button
+                  type="button"
+                  className={`btn ${side === 'tree' ? 'btn-secondary' : 'btn-outline-secondary'}`}
+                  onClick={() => setSide('tree')}
+                >
+                  โครงสร้าง (Tree)
+                </button>
+              </div>
+              {side === 'controls' ? (
+                <ControlPalette />
+              ) : (
+                <TreePanel controls={form.controls} selectedPath={selectedPath} onSelect={setSelectedPath} />
+              )}
             </aside>
 
             {/* Center - Canvas */}
             <main className="builder-canvas">
-              <GridCanvas
+              <DesignCanvas
                 form={form}
                 data={data}
-                draggedControlType={draggedControlType}
-                selectedControl={selectedControl}
+                selectedPath={selectedPath}
+                onSelect={(path) => {
+                  if (!samePath(path, selectedPath)) setSelectedPath(path)
+                }}
                 onFormChange={setForm}
                 onDataChange={setData}
-                onSelectControl={setSelectedControl}
               />
             </main>
 
             {/* Right Sidebar - Properties */}
             <aside className="builder-properties">
               <PropertyPanel
-                control={selectedControl}
-                form={form}
+                key={selectedPath ? selectedPath.join('.') : 'none'}
+                control={selected ?? null}
                 data={data}
-                onControlChange={(updatedControl) => {
-                  const updateControlInTree = (controls: ControlConfig[]): ControlConfig[] => {
-                    return controls.map(ctrl => {
-                      if (ctrl.id === updatedControl.id) {
-                        return updatedControl
-                      }
-                      if ('controls' in ctrl && ctrl.controls) {
-                        return { ...ctrl, controls: updateControlInTree(ctrl.controls) }
-                      }
-                      return ctrl
-                    })
-                  }
-                  
-                  setForm({
-                    ...form,
-                    controls: updateControlInTree(form.controls)
-                  })
-
-                  // Update data for matrix when rows/columns change
-                  if (updatedControl.type === 'matrix' && 'rows' in updatedControl && 'columns' in updatedControl) {
-                    const newData = { ...data }
-                    const rows = updatedControl.rows as Array<{ databinding?: string }>
-                    const columns = updatedControl.columns as string[]
-                    
-                    rows.forEach((row) => {
-                      if (row.databinding) {
-                        const existingValue = newData[row.databinding]?.value
-                        newData[row.databinding] = {
-                          type: 'number',
-                          is_array: 1,
-                          options: columns,
-                          value: Array.isArray(existingValue) ? existingValue : [],
-                        }
-                      }
-                    })
-                    
-                    setData(newData)
-                  }
-
-                  // Update data for choice controls when options change
-                  if ('options' in updatedControl && 'databinding' in updatedControl && updatedControl.databinding) {
-                    const newData = { ...data }
-                    const key = updatedControl.databinding as string
-                    
-                    if (newData[key] && 'options' in newData[key]) {
-                      newData[key] = {
-                        ...newData[key],
-                        options: updatedControl.options as string[],
-                      }
-                      setData(newData)
-                    }
-                  }
-
-                  // Update selected control to reflect changes
-                  setSelectedControl(updatedControl)
+                gridContext={gridContext}
+                onControlChange={(updated, nextData) => {
+                  if (!selectedPath) return
+                  setForm({ ...form, controls: updateAt(form.controls, selectedPath, () => updated) })
+                  if (nextData) setData(nextData)
                 }}
-                onClose={() => setSelectedControl(null)}
+                onClose={() => setSelectedPath(null)}
               />
             </aside>
           </>
-        ) : (
+        ) : mode === 'preview' ? (
           /* Preview Mode */
           <div className="builder-preview">
             <div className="preview-container">
@@ -194,6 +203,25 @@ export default function FormBuilderEditor({
             <div className="preview-data">
               <h3 className="h5">ข้อมูลที่กรอก (Data)</h3>
               <pre>{JSON.stringify(data, null, 2)}</pre>
+            </div>
+          </div>
+        ) : (
+          /* JSON Mode: the schema / form / data views, and loading a schema into the builder */
+          <div className="builder-preview">
+            <div className="preview-container">
+              <SchemaPanel
+                form={form}
+                data={data}
+                onLoad={(nextForm, nextData) => {
+                  const nextRoot = nextForm.controls[0]
+                  if (nextRoot?.type !== 'form' || nextRoot.id !== rootKey) {
+                    throw new Error(`control ตัวแรกต้องเป็น form ที่มี id "${rootKey}" (key ของฟอร์มเปลี่ยนไม่ได้)`)
+                  }
+                  setForm(nextForm)
+                  setData(nextData)
+                  setSelectedPath(null)
+                }}
+              />
             </div>
           </div>
         )}

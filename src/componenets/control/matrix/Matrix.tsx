@@ -1,13 +1,10 @@
 import type { CSSProperties, KeyboardEvent } from 'react'
-import Component from '../../Component'
-import type { ComponentStyle } from '../../Component'
-import { FieldError, RequiredMark } from '../Control'
+import Control from '../Control'
+import type { ControlProps } from '../Control'
 import { invalidProps } from '../../libs/validation'
 import '../controls.css'
 
-interface MatrixProps {
-  id: string
-  label?: string
+interface MatrixProps extends Omit<ControlProps, 'children' | 'group'> {
   columns: string[]
   rows: string[]
   // 0/1 per column, one array per row.
@@ -15,9 +12,6 @@ interface MatrixProps {
   multiple?: boolean
   disabled?: boolean
   readOnly?: boolean
-  required?: boolean
-  error?: string
-  style?: ComponentStyle
   onChange: (row: number, value: number[]) => void
 }
 
@@ -25,7 +19,7 @@ interface MatrixProps {
 // column names on top. Narrow (the control's own width, via a container query): one question
 // at a time with the answers listed under it (sooner when there are more than 4 columns).
 export default function Matrix({
-  id, label, columns, rows, values, multiple = false, disabled, readOnly, required, error, style, onChange,
+  id, className, label, columns, rows, values, multiple = false, disabled, readOnly, required, error, style, onChange,
 }: MatrixProps) {
   const locked = disabled || readOnly
   const kind = multiple ? 'checkbox' : 'radio'
@@ -58,8 +52,7 @@ export default function Matrix({
     .filter(Boolean).join(' ')
 
   return (
-    <Component style={style}>
-      {label && <div id={`${id}-label`} className="form-label">{label}{required && <RequiredMark />}</div>}
+    <Control id={id} className={className} label={label} style={style} required={required} error={error} group>
       <div
         id={id}
         role="group"
@@ -112,7 +105,6 @@ export default function Matrix({
           )
         })}
       </div>
-      <FieldError id={id} error={error} />
-    </Component>
+    </Control>
   )
 }

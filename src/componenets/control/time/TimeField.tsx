@@ -1,11 +1,9 @@
 import PickerField from '../date/PickerField'
 import TimeModal from './TimeModal'
-import type { ComponentStyle } from '../../Component'
+import type { ControlProps } from '../Control'
 import { formatTimeNumber, parseTimeNumber } from '../../libs/dateValue'
 
-interface TimeFieldProps {
-  id: string
-  label?: string
+interface TimeFieldProps extends Omit<ControlProps, 'children' | 'group'> {
   // HHMM (1430 = 14:30), or null when empty.
   value: number | null
   placeholder?: string
@@ -13,19 +11,17 @@ interface TimeFieldProps {
   disabled?: boolean
   // View only: can be focused and copied, not changed.
   readOnly?: boolean
-  required?: boolean
-  error?: string
-  style?: ComponentStyle
   onChange: (value: number | null) => void
 }
 
 // Shows the time as HH:mm in a box; the box or the button opens the time picker.
 export default function TimeField({
-  id, label, value, placeholder = 'ชช:นน', minuteStep, disabled, readOnly, required, error, style, onChange,
+  id, className, label, value, placeholder = 'ชช:นน', minuteStep, disabled, readOnly, required, error, style, onChange,
 }: TimeFieldProps) {
   return (
     <PickerField
       id={id}
+      className={className}
       label={label}
       text={value === null ? null : formatTimeNumber(value)}
       placeholder={placeholder}

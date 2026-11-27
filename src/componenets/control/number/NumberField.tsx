@@ -1,12 +1,10 @@
 import { useState } from 'react'
 import Control from '../Control'
-import type { ComponentStyle } from '../../Component'
+import type { ControlProps } from '../Control'
 import { formatNumber, parseNumberText, sanitizeNumberText } from '../../libs/numberValue'
 import { invalidProps, NOT_A_NUMBER_MESSAGE } from '../../libs/validation'
 
-interface NumberFieldProps {
-  id: string
-  label?: string
+interface NumberFieldProps extends Omit<ControlProps, 'children' | 'group'> {
   value: number | null
   placeholder?: string
   decimals: number
@@ -16,16 +14,14 @@ interface NumberFieldProps {
   disabled?: boolean
   // View only: can be focused and copied, not changed.
   readOnly?: boolean
-  required?: boolean
-  error?: string
-  style?: ComponentStyle
   onChange: (value: number | null) => void
 }
 
 // A text box (not <input type="number">: no scroll-wheel changes, no "e") that accepts only what
 // can form a number. Shows "1,234.5" when not focused and plain "1234.5" while editing.
 export default function NumberField({
-  id, label, value, placeholder, decimals, allowNegative, unit, disabled, readOnly, required, error, style, onChange,
+  id, className, label, value, placeholder, decimals, allowNegative, unit, disabled, readOnly, required, error, style,
+  onChange,
 }: NumberFieldProps) {
   // What is typed while the box has focus; null when not editing.
   const [draft, setDraft] = useState<string | null>(null)
@@ -56,7 +52,7 @@ export default function NumberField({
   )
 
   return (
-    <Control id={id} label={label} style={style} required={required} error={shown}>
+    <Control id={id} className={className} label={label} style={style} required={required} error={shown}>
       {unit ? (
         <div className={`input-group${shown ? ' has-validation' : ''}`}>
           {input}

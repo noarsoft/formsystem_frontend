@@ -54,7 +54,7 @@ export default function KeyInputModal({ controlType, onSubmit, onCancel, existin
     if (!key) {
       const autoKey = value
         .toLowerCase()
-        .replace(/[^a-z0-9ก-๙\s]/g, '')
+        .replace(/[^a-z0-9\s]/g, '')
         .replace(/\s+/g, '_')
         .replace(/^[0-9]/, '_$&')
       

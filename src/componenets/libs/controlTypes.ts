@@ -263,6 +263,16 @@ export type ContainerConfig = BaseControl & {
   controls: ControlConfig[]
 }
 
+// The root container of one form. Its `id` is the form's key: chosen when the form is created
+// and never changed, so other forms and the backend can refer to it. `name` is the title people
+// see and may be renamed.
+export type FormConfig = BaseControl & {
+  type: 'form'
+  name: string
+  gap?: Gap
+  controls: ControlConfig[]
+}
+
 export type GridConfig = BaseControl & {
   type: 'grid'
   columns: number
@@ -281,18 +291,19 @@ export type FlexConfig = BaseControl & {
   controls: ControlConfig[]
 }
 
-export interface AccordionItemConfig {
+// One panel of an `accordion`.
+export type AccordionItemConfig = BaseControl & {
+  type: 'accordion_item'
   title: string
   open?: boolean
   controls: ControlConfig[]
 }
 
-// One page of a `steps` control.
-export interface StepConfig {
+// One page of a `steps` control. Its visible_if skips the whole page when it does not hold.
+export type StepConfig = BaseControl & {
+  type: 'step'
   title: string
   controls: ControlConfig[]
-  // Skip this page when the condition does not hold (same rules as a control's visible_if).
-  visible_if?: VisibleCondition | VisibleCondition[]
 }
 
 // A multi-page form: one page at a time with ย้อนกลับ / ถัดไป. "ถัดไป" checks only the
@@ -300,7 +311,8 @@ export interface StepConfig {
 // and is not saved in the JSON.
 export type StepsConfig = BaseControl & {
   type: 'steps'
-  steps: StepConfig[]
+  // The pages; each page holds its own `controls`.
+  controls: StepConfig[]
   // Text of the submit button on the last page; it calls FormBuilder's onAction once every
   // page is valid. Without it there is no submit button (the page has its own).
   submit_text?: string
@@ -309,7 +321,8 @@ export type StepsConfig = BaseControl & {
 export type AccordionConfig = BaseControl & {
   type: 'accordion'
   always_open?: boolean
-  items: AccordionItemConfig[]
+  // The panels; each panel holds its own `controls`.
+  controls: AccordionItemConfig[]
 }
 
 export type CardConfig = BaseControl & {
@@ -346,10 +359,13 @@ export type ControlConfig =
   | OptionConfig
   | ButtonConfig
   | ContainerConfig
+  | FormConfig
   | GridConfig
   | FlexConfig
   | AccordionConfig
   | StepsConfig
+  | StepConfig
+  | AccordionItemConfig
   | CardConfig
   | BadgeConfig
 

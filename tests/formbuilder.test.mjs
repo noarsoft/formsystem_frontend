@@ -107,11 +107,11 @@ test('toggling choices supports multiple and single selection without mutation',
 })
 
 test('accordion toggling closes siblings unless always_open', () => {
-  const items = [{ title: 'a', open: true, controls: [] }, { title: 'b', controls: [] }]
-  const single = values.toggleAccordionItem({ type: 'accordion', items }, 1)
-  assert.deepEqual(single.items.map((item) => item.open), [false, true])
-  const multi = values.toggleAccordionItem({ type: 'accordion', always_open: true, items }, 1)
-  assert.deepEqual(multi.items.map((item) => item.open), [true, true])
+  const items = [{ type: 'accordion_item', title: 'a', open: true, controls: [] }, { type: 'accordion_item', title: 'b', controls: [] }]
+  const single = values.toggleAccordionItem({ type: 'accordion', controls: items }, 1)
+  assert.deepEqual(single.controls.map((item) => item.open), [false, true])
+  const multi = values.toggleAccordionItem({ type: 'accordion', always_open: true, controls: items }, 1)
+  assert.deepEqual(multi.controls.map((item) => item.open), [true, true])
   assert.equal(items[0].open, true)
 })
 
@@ -170,9 +170,9 @@ test('custom controls render accordion, card and badge', () => {
   const html = render([
     {
       type: 'accordion', id: 'acc',
-      items: [
-        { title: 'One', open: true, controls: [{ type: 'badge', text: 'in-one' }] },
-        { title: 'Two', controls: [] },
+      controls: [
+        { type: 'accordion_item', title: 'One', open: true, controls: [{ type: 'badge', text: 'in-one' }] },
+        { type: 'accordion_item', title: 'Two', controls: [] },
       ],
     },
     { type: 'card', header: 'H', title: 'T', footer: 'F', controls: [{ type: 'label', text: 'inside' }] },
@@ -189,7 +189,7 @@ test('custom controls render accordion, card and badge', () => {
 
 test('every documented control type renders its examples', () => {
   const types = new Set(docs.controlDocs.map((doc) => doc.type))
-  assert.equal(types.size, 22)
+  assert.equal(types.size, 23)
   for (const doc of docs.controlDocs) {
     assert.doesNotThrow(() => render(doc.examples, doc.data), doc.type)
   }
@@ -352,9 +352,9 @@ test('validateForm walks nested controls in document order', () => {
       },
       {
         type: 'accordion',
-        items: [
-          { title: 'a', controls: [{ type: 'textbox', id: 'ok', required: true, value: 'filled' }] },
-          { title: 'b', controls: [{ type: 'option', id: 'level', required: true, options: ['x', 'y'] }] },
+        controls: [
+          { type: 'accordion_item', title: 'a', controls: [{ type: 'textbox', id: 'ok', required: true, value: 'filled' }] },
+          { type: 'accordion_item', title: 'b', controls: [{ type: 'option', id: 'level', required: true, options: ['x', 'y'] }] },
         ],
       },
       { type: 'container', controls: [{ type: 'checkbox_group', id: 'bound', databinding: 'hobby', required: true }] },
@@ -1299,10 +1299,10 @@ test('demo editor adds "อื่น ๆ" as the last option with its own text k
 const stepsForm = () => ({
   controls: [{
     type: 'steps', id: 's', submit_text: 'ส่ง',
-    steps: [
-      { title: 'หนึ่ง', controls: [{ type: 'textbox', id: 'a', databinding: 'a', required: true }] },
-      { title: 'สอง', visible_if: { field: 'more', equals: 1 }, controls: [{ type: 'textbox', id: 'b', databinding: 'b', required: true }] },
-      { title: 'สาม', controls: [{ type: 'card', controls: [{ type: 'textbox', id: 'c', databinding: 'c', required: true }] }] },
+    controls: [
+      { type: 'step', title: 'หนึ่ง', controls: [{ type: 'textbox', id: 'a', databinding: 'a', required: true }] },
+      { type: 'step', title: 'สอง', visible_if: { field: 'more', equals: 1 }, controls: [{ type: 'textbox', id: 'b', databinding: 'b', required: true }] },
+      { type: 'step', title: 'สาม', controls: [{ type: 'card', controls: [{ type: 'textbox', id: 'c', databinding: 'c', required: true }] }] },
     ],
   }],
 })
@@ -1315,7 +1315,7 @@ test('validateForm checks every shown page and skips pages hidden by visible_if'
   assert.deepEqual(validation.validateForm(stepsForm(), stepsData()).map((e) => e.id), ['a', 'c'])
   assert.deepEqual(validation.validateForm(stepsForm(), stepsData({ more: { type: 'number', value: 1 } })).map((e) => e.id), ['a', 'b', 'c'])
   assert.deepEqual(visibility.visibleSteps(stepsForm().controls[0], stepsData()), [0, 2])
-  assert.deepEqual(visibility.visibleIfFields(stepsForm().controls[0]), ['more'])
+  assert.deepEqual(visibility.visibleIfFields(stepsForm().controls[0].controls[1]), ['more'])
 })
 
 test('steps renders the bar, only the first page and the navigation', () => {
@@ -1334,7 +1334,7 @@ test('steps renders the bar, only the first page and the navigation', () => {
   // No errors before "ถัดไป" is pressed.
   assert.doesNotMatch(html, /invalid/)
   // Read-only forms hide the submit button.
-  const one = { controls: [{ type: 'steps', id: 'x', submit_text: 'ส่ง', steps: [{ title: 'only', controls: [] }] }] }
+  const one = { controls: [{ type: 'steps', id: 'x', submit_text: 'ส่ง', controls: [{ type: 'step', title: 'only', controls: [] }] }] }
   assert.match(render(one.controls), />ส่ง<\/button>/)
   assert.doesNotMatch(render(one.controls, undefined, { readonly: true }), />ส่ง<\/button>/)
 })

@@ -20,7 +20,7 @@ export interface ControlDoc {
 const bindingProp: PropDoc = {
   name: 'databinding',
   type: 'string',
-  description: 'key ใน data ที่ control นี้อ่าน/เขียน ถ้าระบุ ค่าใน data จะชนะ value ที่เขียนใน schema เสมอ',
+  description: 'key ใน data ที่ control นี้อ่าน/เขียน ถ้าระบุ ค่าใน data จะชนะ value ที่เขียนใน control เสมอ (ถ้าไม่ระบุ แต่มี id จะผูกให้เองตอนใช้ schemaToForm โดยใช้ id เป็น key)',
 }
 
 // Length / format / pattern props shared by textbox and textarea.
@@ -156,7 +156,7 @@ export const controlDocs: ControlDoc[] = [
       {
         name: 'databinding',
         type: 'string',
-        description: 'key ใน data ที่เป็น { "type": "number", "value": 65.5 } (value เป็น null ได้) ค่าใน data ชนะ value ใน schema',
+        description: 'key ใน data ที่เป็น { "type": "number", "value": 65.5 } (value เป็น null ได้) ค่าใน data ชนะ value ใน control',
       },
     ],
     examples: [
@@ -187,7 +187,7 @@ export const controlDocs: ControlDoc[] = [
       {
         name: 'databinding',
         type: 'string',
-        description: 'key ใน data ที่เป็น { "type": "number", "value": 25681118 } (value เป็น null ได้) ค่าใน data ชนะ value ใน schema',
+        description: 'key ใน data ที่เป็น { "type": "number", "value": 25681118 } (value เป็น null ได้) ค่าใน data ชนะ value ใน control',
       },
     ],
     examples: [
@@ -258,7 +258,7 @@ export const controlDocs: ControlDoc[] = [
       {
         name: 'databinding',
         type: 'string',
-        description: 'key ใน data ที่เป็น { "type": "number", "value": 1430 } (value เป็น null ได้) ค่าใน data ชนะ value ใน schema',
+        description: 'key ใน data ที่เป็น { "type": "number", "value": 1430 } (value เป็น null ได้) ค่าใน data ชนะ value ใน control',
       },
     ],
     examples: [
@@ -288,7 +288,7 @@ export const controlDocs: ControlDoc[] = [
       {
         name: 'databinding',
         type: 'string',
-        description: 'key ใน data ที่เป็น { "type": "number", "value": 256811181430 } (value เป็น null ได้) ค่าใน data ชนะ value ใน schema',
+        description: 'key ใน data ที่เป็น { "type": "number", "value": 256811181430 } (value เป็น null ได้) ค่าใน data ชนะ value ใน control',
       },
     ],
     examples: [
@@ -392,7 +392,7 @@ export const controlDocs: ControlDoc[] = [
       {
         name: 'databinding',
         type: 'string',
-        description: 'key ใน data ที่เป็น { "type": "number", "value": 1 } (null นับเป็นปิด) ค่าใน data ชนะ value ใน schema',
+        description: 'key ใน data ที่เป็น { "type": "number", "value": 1 } (null นับเป็นปิด) ค่าใน data ชนะ value ใน control',
       },
     ],
     examples: [
@@ -425,7 +425,7 @@ export const controlDocs: ControlDoc[] = [
       {
         name: 'databinding',
         type: 'string',
-        description: 'key ใน data ที่เป็น { "type": "number", "value": 4 } (value เป็น null ได้) ค่าใน data ชนะ value ใน schema',
+        description: 'key ใน data ที่เป็น { "type": "number", "value": 4 } (value เป็น null ได้) ค่าใน data ชนะ value ใน control',
       },
     ],
     examples: [
@@ -575,6 +575,29 @@ export const controlDocs: ControlDoc[] = [
     ],
   },
   {
+    type: 'form',
+    group: 'Container',
+    summary:
+      'ราก (root) ของหนึ่งฟอร์ม เป็น Container ที่ใส่ control อื่นข้างในได้ทุกชนิด id คือ key ของฟอร์ม ตั้งครั้งเดียวตอนสร้างฟอร์มและไม่แก้ ' +
+      'ใช้อ้างอิงฟอร์มนี้จากฟอร์มอื่นและ backend ส่วน name คือชื่อที่คนเห็นและแก้ได้ ฟอร์มหนึ่งใบมี control ชนิดนี้ตัวเดียวที่ระดับบนสุด ' +
+      '(หน้า Form Builder สร้างให้จากหน้า Module)',
+    props: [
+      { name: 'id', type: 'string', description: 'key ของฟอร์ม (บังคับ ไม่ซ้ำกันในโมดูล ตั้งแล้วไม่แก้)' },
+      { name: 'name', type: 'string', description: 'ชื่อฟอร์ม แก้ได้ (บังคับ)' },
+      { name: 'gap', type: '0 | 1 | 2 | 3 | 4 | 5', default: '3', description: 'ระยะห่างระหว่าง control' },
+      { name: 'controls', type: 'ControlConfig[]', description: 'control ภายในฟอร์ม (บังคับ)' },
+    ],
+    examples: [
+      {
+        type: 'form', id: 'ex_form', name: 'ใบสมัคร', gap: 2,
+        controls: [
+          { type: 'textbox', id: 'ex_form_name', label: 'ชื่อ', value: '' },
+          { type: 'switch', id: 'ex_form_ok', text: 'ยืนยันข้อมูล', value: 0 },
+        ],
+      },
+    ],
+  },
+  {
     type: 'grid',
     group: 'Container',
     summary:
@@ -631,14 +654,14 @@ export const controlDocs: ControlDoc[] = [
     type: 'steps',
     group: 'Custom',
     summary:
-      'ฟอร์มหลายหน้า แสดงทีละหน้าพร้อมแถบขั้นตอนและปุ่ม ย้อนกลับ / ถัดไป "ถัดไป" ตรวจเฉพาะหน้าปัจจุบัน ' +
+      'ฟอร์มหลายหน้า (สร้างต่อยอดจาก Container ลูกใน controls ต้องเป็น node ชนิด step) แสดงทีละหน้าพร้อมแถบขั้นตอนและปุ่ม ย้อนกลับ / ถัดไป "ถัดไป" ตรวจเฉพาะหน้าปัจจุบัน ' +
       '(ยังไม่ครบจะไม่ไปต่อและแสดงข้อความเตือน) คลิกชื่อขั้นเพื่อย้อนไปหน้าที่เคยผ่านได้ หน้าไหนมี visible_if ' +
       'ที่ไม่จริงจะถูกข้าม validateForm ตรวจทุกหน้า และเมื่อ FormBuilder ได้ showErrors จะพาไปหน้าแรกที่ยังผิด ' +
       'หน้าปัจจุบันไม่ถูกเก็บใน JSON จอแคบแถบขั้นตอนจะย่อเป็น "ขั้นที่ 2 จาก 3"',
     props: [
       {
-        name: 'steps',
-        type: '{ title: string; controls: ControlConfig[]; visible_if? }[]',
+        name: 'controls',
+        type: '{ type: "step"; title: string; controls: ControlConfig[]; visible_if? }[]',
         description: 'หน้าของฟอร์ม แต่ละหน้ามีชื่อและ control ของตัวเอง ใส่ visible_if เพื่อข้ามทั้งหน้าได้ (บังคับ)',
       },
       {
@@ -650,8 +673,9 @@ export const controlDocs: ControlDoc[] = [
     examples: [
       {
         type: 'steps', id: 'ex_steps', submit_text: 'ส่งใบสมัคร',
-        steps: [
+        controls: [
           {
+            type: 'step',
             title: 'ข้อมูลส่วนตัว',
             controls: [
               { type: 'textbox', id: 'ex_steps_name', label: 'ชื่อ-นามสกุล', databinding: 'name', required: true },
@@ -660,6 +684,7 @@ export const controlDocs: ControlDoc[] = [
             ],
           },
           {
+            type: 'step',
             title: 'ข้อมูลบริษัท',
             visible_if: { field: 'working', equals: 1 },
             controls: [
@@ -668,6 +693,7 @@ export const controlDocs: ControlDoc[] = [
             ],
           },
           {
+            type: 'step',
             title: 'ช่องทางติดต่อ',
             controls: [
               { type: 'textbox', id: 'ex_steps_phone', label: 'เบอร์มือถือ', databinding: 'phone', format: 'phone_th', required: true },
@@ -675,6 +701,7 @@ export const controlDocs: ControlDoc[] = [
             ],
           },
           {
+            type: 'step',
             title: 'ยืนยัน',
             controls: [
               { type: 'switch', id: 'ex_steps_consent', text: 'ยืนยันว่าข้อมูลถูกต้อง', databinding: 'consent', required: true },
@@ -698,21 +725,23 @@ export const controlDocs: ControlDoc[] = [
     type: 'accordion',
     group: 'Custom',
     summary:
-      'แผงพับได้ (Bootstrap accordion) สร้างต่อยอดจาก Container แต่ละ item มี control ภายในของตัวเอง ' +
-      'สถานะ open เก็บในข้อมูล จึงไม่ต้องใช้ JavaScript ของ Bootstrap',
+      'แผงพับได้ (Bootstrap accordion) สร้างต่อยอดจาก Container ลูกใน controls ต้องเป็น node ชนิด accordion_item ' +
+      '(มี type, title, open และ controls ของตัวเอง) สถานะ open เก็บในข้อมูล จึงไม่ต้องใช้ JavaScript ของ Bootstrap',
     props: [
       { name: 'always_open', type: 'boolean', default: 'false', description: 'true = เปิดหลาย item พร้อมกันได้' },
-      { name: 'items', type: '{ title: string; open?: boolean; controls: ControlConfig[] }[]', description: 'รายการแผง (บังคับ)' },
+      { name: 'controls', type: '{ type: "accordion_item"; title: string; open?: boolean; controls: ControlConfig[] }[]', description: 'รายการแผง แต่ละแผงมีชื่อและ control ของตัวเอง (บังคับ)' },
     ],
     examples: [
       {
         type: 'accordion', id: 'ex_accordion',
-        items: [
+        controls: [
           {
+            type: 'accordion_item',
             title: 'ข้อมูลทั่วไป', open: true,
             controls: [{ type: 'textbox', id: 'ex_accordion_name', label: 'ชื่อ', value: '' }],
           },
           {
+            type: 'accordion_item',
             title: 'ข้อมูลเพิ่มเติม',
             controls: [{ type: 'textarea', id: 'ex_accordion_note', label: 'หมายเหตุ', value: '' }],
           },
@@ -797,4 +826,25 @@ export const visibleIfExample: { form: FormDocument, data: FormData } = {
     phone: { type: 'string', value: '' },
     call_time: { type: 'string', value: '' },
   },
+}
+
+// Live example for the "Schema → form + data" section: only ids and default values, no databinding.
+export const schemaExample: FormDocument = {
+  controls: [
+    {
+      type: 'grid', id: 'sc_grid', columns: 2,
+      controls: [
+        { type: 'textbox', id: 'fname', label: 'ชื่อ', value: 'piyavach', required: true, colno: 0, rowno: 0 },
+        { type: 'option', id: 'gender', label: 'เพศ', options: ['ชาย', 'หญิง', 'อื่น ๆ'], value: [0, 1, 0], colno: 1, rowno: 0 },
+        { type: 'date_range', id: 'stay', label: 'ช่วงที่พัก', value_from: 25681118, colno: 0, rowno: 1 },
+        {
+          type: 'accordion', id: 'sc_more', colno: 1, rowno: 1,
+          controls: [{
+            type: 'accordion_item', title: 'เพิ่มเติม', open: true,
+            controls: [{ type: 'switch', id: 'news', text: 'รับข่าวสาร', value: 1 }],
+          }],
+        },
+      ],
+    },
+  ],
 }

@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
-import Component from '../../Component'
+import Container from '../Container'
 import type { ComponentProps } from '../../Component'
 import { gridCellStyles } from '../../libs/gridLayout'
 import type { GridPosition } from '../../libs/gridLayout'
@@ -26,12 +26,12 @@ export default function Grid({ columns, rows, gap = 3, cells, ...props }: GridPr
   }
 
   return (
-    <Component {...props}>
+    <Container {...props}>
       <div className={`gap-${gap}`} style={template}>
         {cells.map((cell, index) => (
           <div key={cell.key} style={placements[index]}>{cell.node}</div>
         ))}
       </div>
-    </Component>
+    </Container>
   )
 }

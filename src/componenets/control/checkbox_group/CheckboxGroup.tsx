@@ -1,19 +1,14 @@
 import ChoiceList from '../ChoiceList'
+import type { ControlProps } from '../Control'
 import type { OtherInputProps } from '../OtherInput'
-import type { ComponentStyle } from '../../Component'
 
-interface CheckboxGroupProps {
-  id: string
-  label?: string
+interface CheckboxGroupProps extends Omit<ControlProps, 'children' | 'group'> {
   options: string[]
   value: number[]
   inline?: boolean
   other?: OtherInputProps
   disabled?: boolean
   readOnly?: boolean
-  required?: boolean
-  error?: string
-  style?: ComponentStyle
   onToggle: (index: number) => void
 }
 

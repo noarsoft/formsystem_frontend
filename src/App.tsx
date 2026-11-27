@@ -6,7 +6,8 @@ import controlsJson from './assets/controls.json'
 import dataJson from './assets/data.json'
 import ControlDocument from './form/document'
 import DemoEditor from './demo/DemoEditor'
-import FormBuilderEditor from './builder/FormBuilderEditor'
+import SchemaPanel from './demo/SchemaPanel'
+import ModulePage from './module/ModulePage'
 import Switch from './componenets/control/switch/Switch'
 import './App.css'
 
@@ -33,7 +34,7 @@ function App() {
         </li>
         <li className="nav-item">
           <button type="button" className={`nav-link${page === 'builder' ? ' active' : ''}`} onClick={() => setPage('builder')}>
-            Form Builder
+            Module / Form Builder
           </button>
         </li>
         <li className="nav-item">
@@ -76,20 +77,18 @@ function App() {
               setData(nextData)
             }}
           />
-          <h2 className="h4 mt-4">data</h2>
-          <pre aria-label="data">{JSON.stringify(data, null, 2)}</pre>
-          {/* Not saved anywhere: refresh restores the sample form. Copy the JSON to keep a layout. */}
-          <details className="mt-3">
-            <summary>ดู JSON ของฟอร์ม</summary>
-            <pre aria-label="form">{JSON.stringify(form, null, 2)}</pre>
-          </details>
+          <SchemaPanel
+            form={form}
+            data={data}
+            onLoad={(nextForm, nextData) => {
+              setForm(nextForm)
+              setData(nextData)
+              setSubmitted(false)
+            }}
+          />
         </>
       ) : page === 'builder' ? (
-        <FormBuilderEditor
-          onSave={(savedForm, savedData) => {
-            console.log('Form saved:', savedForm, savedData)
-          }}
-        />
+        <ModulePage />
       ) : (
         <ControlDocument />
       )}

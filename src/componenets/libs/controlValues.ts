@@ -273,10 +273,10 @@ export function toggleChoice(value: number[], index: number, multiple: boolean):
 }
 
 export function toggleAccordionItem(config: AccordionConfig, index: number): AccordionConfig {
-  const opening = !config.items[index]?.open
+  const opening = !config.controls[index]?.open
   return {
     ...config,
-    items: config.items.map((item, i) => {
+    controls: config.controls.map((item, i) => {
       if (i === index) return { ...item, open: opening }
       return opening && !config.always_open ? { ...item, open: false } : item
     }),

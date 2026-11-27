@@ -1,14 +1,11 @@
 import { useState } from 'react'
 import type { KeyboardEvent } from 'react'
-import Component from '../../Component'
-import type { ComponentStyle } from '../../Component'
-import { FieldError, RequiredMark } from '../Control'
+import Control from '../Control'
+import type { ControlProps } from '../Control'
 import { invalidProps } from '../../libs/validation'
 import '../controls.css'
 
-interface RatingProps {
-  id: string
-  label?: string
+interface RatingProps extends Omit<ControlProps, 'children' | 'group'> {
   value: number | null
   min: number
   max: number
@@ -17,16 +14,13 @@ interface RatingProps {
   maxLabel?: string
   disabled?: boolean
   readOnly?: boolean
-  required?: boolean
-  error?: string
-  style?: ComponentStyle
   onChange: (value: number | null) => void
 }
 
 // A radio group of stars or numbers. Hovering previews a score; clicking the current score
 // again clears it; arrow keys / Home / End move the score.
 export default function Rating({
-  id, label, value, min, max, display, minLabel, maxLabel, disabled, readOnly, required, error, style, onChange,
+  id, className, label, value, min, max, display, minLabel, maxLabel, disabled, readOnly, required, error, style, onChange,
 }: RatingProps) {
   const [hover, setHover] = useState<number | null>(null)
   const locked = disabled || readOnly
@@ -67,8 +61,7 @@ export default function Rating({
     .filter(Boolean).join(' ')
 
   return (
-    <Component style={style}>
-      {label && <div id={`${id}-label`} className="form-label">{label}{required && <RequiredMark />}</div>}
+    <Control id={id} className={className} label={label} style={style} required={required} error={error} group>
       <div className="fs-rating-wrap">
         <div
           id={id}
@@ -109,7 +102,6 @@ export default function Rating({
           </div>
         )}
       </div>
-      <FieldError id={id} error={error} />
-    </Component>
+    </Control>
   )
 }

@@ -1,15 +1,14 @@
 import Component from '../../Component'
-import type { ComponentStyle } from '../../Component'
+import type { ComponentProps } from '../../Component'
 
-interface LabelProps {
+interface LabelProps extends Omit<ComponentProps, 'children'> {
   text: string
   htmlFor?: string
-  style?: ComponentStyle
 }
 
-export default function Label({ text, htmlFor, style }: LabelProps) {
+export default function Label({ id, className, text, htmlFor, style }: LabelProps) {
   return (
-    <Component style={style}>
+    <Component id={id} className={className} style={style}>
       <label className="form-label mb-0" htmlFor={htmlFor}>{text}</label>
     </Component>
   )

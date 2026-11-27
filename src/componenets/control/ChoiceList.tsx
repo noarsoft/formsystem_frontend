@@ -1,15 +1,12 @@
 import type { KeyboardEvent } from 'react'
-import Component from '../Component'
-import { FieldError, RequiredMark } from './Control'
+import Control from './Control'
+import type { ControlProps } from './Control'
 import OtherInput from './OtherInput'
 import type { OtherInputProps } from './OtherInput'
 import { invalidProps } from '../libs/validation'
-import type { ComponentStyle } from '../Component'
 import './controls.css'
 
-interface ChoiceListProps {
-  id: string
-  label?: string
+interface ChoiceListProps extends Omit<ControlProps, 'children' | 'group'> {
   options: string[]
   value: number[]
   kind: 'checkbox' | 'radio'
@@ -18,17 +15,14 @@ interface ChoiceListProps {
   disabled?: boolean
   // Focusable, cannot be changed (view only).
   readOnly?: boolean
-  required?: boolean
-  error?: string
   // "อื่น ๆ (โปรดระบุ)": a text box after that option while it is selected.
   other?: OtherInputProps
-  style?: ComponentStyle
   onToggle: (index: number) => void
 }
 
 // Shared by checkbox_group (kind 'checkbox') and option (kind 'radio').
 export default function ChoiceList({
-  id, label, options, value, kind, inline = false, disabled, readOnly, required, error, other, style, onToggle,
+  id, className, label, options, value, kind, inline = false, disabled, readOnly, required, error, other, style, onToggle,
 }: ChoiceListProps) {
   const checkedIndex = value.indexOf(1)
   const locked = disabled || readOnly
@@ -53,8 +47,7 @@ export default function ChoiceList({
   }
 
   return (
-    <Component style={style}>
-      {label && <div id={`${id}-label`} className="form-label">{label}{required && <RequiredMark />}</div>}
+    <Control id={id} className={className} label={label} style={style} required={required} error={error} group>
       <div
         role={kind === 'radio' ? 'radiogroup' : 'group'}
         aria-labelledby={label ? `${id}-label` : undefined}
@@ -98,7 +91,6 @@ export default function ChoiceList({
           ]
         })}
       </div>
-      <FieldError id={id} error={error} />
-    </Component>
+    </Control>
   )
 }

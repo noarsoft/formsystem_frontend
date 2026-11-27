@@ -1,24 +1,22 @@
 import type { ReactNode } from 'react'
 import Component from '../../Component'
-import type { ComponentStyle } from '../../Component'
+import type { ComponentProps } from '../../Component'
 import Container from '../../container/Container'
 
-interface CardProps {
-  id?: string
+interface CardProps extends Omit<ComponentProps, 'children'> {
   header?: string
   title?: string
   subtitle?: string
   text?: string
   footer?: string
-  style?: ComponentStyle
   children?: ReactNode
 }
 
 export default function Card({
-  id, header, title, subtitle, text, footer, style, children,
+  id, className, header, title, subtitle, text, footer, style, children,
 }: CardProps) {
   return (
-    <Component id={id} className="card" style={style}>
+    <Component id={id} className={['card', className].filter(Boolean).join(' ')} style={style}>
       {header && <div className="card-header">{header}</div>}
       <Container className="card-body d-flex flex-column gap-3">
         {(title || subtitle || text) && (

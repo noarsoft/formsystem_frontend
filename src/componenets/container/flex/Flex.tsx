@@ -12,7 +12,7 @@ interface FlexProps extends Omit<ComponentProps, 'children'> {
 }
 
 export default function Flex({
-  isHorizontal, gap = 3, wrap = false, align, justify, children, ...props
+  isHorizontal, gap = 3, wrap = false, align, justify, className, children, ...props
 }: FlexProps) {
   const classes = [
     'd-flex',
@@ -21,6 +21,7 @@ export default function Flex({
     wrap && 'flex-wrap',
     align && `align-items-${align}`,
     justify && `justify-content-${justify}`,
+    className,
   ].filter(Boolean).join(' ')
 
   return <Container className={classes} {...props}>{children}</Container>

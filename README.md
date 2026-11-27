@@ -8,8 +8,14 @@ npm install
 npm run dev
 npm run build
 npm run lint
-node --test tests\formbuilder.test.mjs
+node --test tests\formbuilder.test.mjs tests\schema.test.mjs tests\builder.test.mjs
 ```
+
+A schema is a form document whose input controls only need an `id` and a default
+`value`. `schemaToForm(schema, data?)` (`libs/schema.ts`) adds the `databinding` to each
+control and builds the `data` from the values (existing data wins); `formToSchema(form, data)`
+turns a form and its data back into a schema. The data key is `databinding ?? id`
+(`date_range`: `${id}_from` / `${id}_to`, matrix rows: `${id}_1`, `${id}_2`, ...).
 
 `FormBuilder` is controlled: pass the document as `form` and an `onChange`
 callback that saves the updated document. A control keeps its value inline

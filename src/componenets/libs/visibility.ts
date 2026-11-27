@@ -62,11 +62,10 @@ export function isVisible(config: ControlConfig, data?: FormData): boolean {
 // Indexes of the pages of a steps control that are shown (their visible_if holds).
 export function visibleSteps(config: StepsConfig, data?: FormData): number[] {
   const name = config.id ?? config.type
-  return config.steps.flatMap((step, index) => (conditionsHold(`${name} step ${index + 1}`, step.visible_if, data) ? [index] : []))
+  return config.controls.flatMap((step, index) => (conditionsHold(`${name} step ${index + 1}`, step.visible_if, data) ? [index] : []))
 }
 
 // Data keys a control's visible_if reads (so the demo editor keeps them).
 export function visibleIfFields(config: ControlConfig): string[] {
-  const rules = [config.visible_if, ...(config.type === 'steps' ? config.steps.map((step) => step.visible_if) : [])]
-  return rules.flatMap((rule) => (rule === undefined ? [] : (Array.isArray(rule) ? rule : [rule]).map((c) => c.field)))
+  return [config.visible_if].flatMap((rule) => (rule === undefined ? [] : (Array.isArray(rule) ? rule : [rule]).map((c) => c.field)))
 }

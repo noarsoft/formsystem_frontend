@@ -24,6 +24,40 @@ function line(start: number | undefined, span: number): string | undefined {
   return `${start + 1} / span ${span}`
 }
 
+export interface Cell {
+  colno: number
+  rowno: number
+}
+
+// Cells of a `columns` x `rows` grid not covered by any positioned child (spans included).
+export function freeGridCells(positions: GridPosition[], columns: number, rows: number): Cell[] {
+  const used = new Set<string>()
+  for (const child of positions) {
+    if (child.colno === undefined || child.rowno === undefined) continue
+    for (let c = child.colno; c < child.colno + (child.colspan ?? 1); c++) {
+      for (let r = child.rowno; r < child.rowno + (child.rowspan ?? 1); r++) used.add(`${c},${r}`)
+    }
+  }
+  const cells: Cell[] = []
+  for (let rowno = 0; rowno < rows; rowno++) {
+    for (let colno = 0; colno < columns; colno++) {
+      if (!used.has(`${colno},${rowno}`)) cells.push({ colno, rowno })
+    }
+  }
+  return cells
+}
+
+// The first problem `gridCellStyles` finds (bad size, cell outside the grid, overlapping cells),
+// or null when the layout is valid.
+export function gridProblem(positions: GridPosition[], columns: number, rows?: number): string | null {
+  try {
+    gridCellStyles(positions, columns, rows)
+    return null
+  } catch (error) {
+    return (error as Error).message
+  }
+}
+
 // Validates every cell and returns its CSS placement; cells without
 // colno/rowno are auto-placed by the browser.
 export function gridCellStyles(

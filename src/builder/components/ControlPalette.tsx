@@ -1,6 +1,6 @@
 interface ControlPaletteProps {
-  onDragStart: (controlType: string) => void
-  onDragEnd: () => void
+  onDragStart?: (controlType: string) => void
+  onDragEnd?: () => void
 }
 
 interface PaletteControl {
@@ -35,10 +35,22 @@ const CONTROL_GROUPS: { title: string; controls: PaletteControl[] }[] = [
     ],
   },
   {
+    title: 'โครงสร้าง (ใส่ control ข้างในได้)',
+    controls: [
+      { type: 'container', icon: '📦', name: 'กล่อง (container)', description: 'เรียง control แนวตั้ง' },
+      { type: 'grid', icon: '▦', name: 'ตาราง (grid)', description: 'จัดวางตามแถว/คอลัมน์' },
+      { type: 'flex', icon: '↔️', name: 'Flex', description: 'เรียงแนวนอนหรือแนวตั้ง' },
+      { type: 'card', icon: '🃏', name: 'การ์ด (card)', description: 'การ์ดมีหัว/ท้าย' },
+      { type: 'accordion', icon: '🗂️', name: 'แผงพับ (accordion)', description: 'หลายแผง เปิด/ปิดได้' },
+      { type: 'steps', icon: '👣', name: 'หลายขั้น (steps)', description: 'ฟอร์มหลายหน้า' },
+    ],
+  },
+  {
     title: 'อื่นๆ',
     controls: [
       { type: 'label', icon: '🏷️', name: 'ข้อความ', description: 'แสดงข้อความ' },
       { type: 'button', icon: '🔘', name: 'ปุ่ม', description: 'ปุ่มกด' },
+      { type: 'badge', icon: '🔖', name: 'ป้าย (badge)', description: 'ป้ายสถานะเล็ก ๆ' },
     ],
   },
 ]
@@ -47,11 +59,11 @@ export default function ControlPalette({ onDragStart, onDragEnd }: ControlPalett
   const handleDragStart = (e: React.DragEvent, controlType: string) => {
     e.dataTransfer.effectAllowed = 'copy'
     e.dataTransfer.setData('controlType', controlType)
-    onDragStart(controlType)
+    onDragStart?.(controlType)
   }
 
   const handleDragEnd = () => {
-    onDragEnd()
+    onDragEnd?.()
   }
 
   return (

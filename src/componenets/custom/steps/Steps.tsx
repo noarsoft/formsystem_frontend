@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import Component from '../../Component'
-import type { ComponentStyle } from '../../Component'
+import Container from '../../container/Container'
+import type { ComponentProps } from '../../Component'
 import { FormContext, useFormContext } from '../../libs/formContext'
 import '../../control/controls.css'
 
@@ -14,17 +14,16 @@ export interface StepPage {
   content: ReactNode
 }
 
-interface StepsProps {
+interface StepsProps extends Omit<ComponentProps, 'children'> {
   id: string
   pages: StepPage[]
   submitText?: string
-  style?: ComponentStyle
   onSubmit: () => void
 }
 
 // One page at a time with a step bar, ย้อนกลับ / ถัดไป and an optional submit button.
 // "ถัดไป" stays on the page (showing its errors) until the page is valid.
-export default function Steps({ id, pages, submitText, style, onSubmit }: StepsProps) {
+export default function Steps({ id, className, pages, submitText, style, onSubmit }: StepsProps) {
   const context = useFormContext()
   const [current, setCurrent] = useState(0)
   // Furthest page reached: the bar can jump back to any page up to it.
@@ -88,7 +87,7 @@ export default function Steps({ id, pages, submitText, style, onSubmit }: StepsP
 
   const page = pages[active]
   return (
-    <Component id={id} className="fs-steps" style={style}>
+    <Container id={id} className={['fs-steps', className].filter(Boolean).join(' ')} style={style}>
       <ol className="fs-steps-bar">
         {visible.map((index, n) => {
           const done = n < position
@@ -140,6 +139,6 @@ export default function Steps({ id, pages, submitText, style, onSubmit }: StepsP
           <button type="button" className="btn btn-primary" onClick={submit}>{submitText}</button>
         )}
       </div>
-    </Component>
+    </Container>
   )
 }

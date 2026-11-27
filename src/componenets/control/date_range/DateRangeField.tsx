@@ -1,30 +1,25 @@
-import Component from '../../Component'
-import type { ComponentStyle } from '../../Component'
-import { FieldError, RequiredMark } from '../Control'
+import Control from '../Control'
+import type { ControlProps } from '../Control'
 import CalendarModal from '../date/CalendarModal'
 import PickerField from '../date/PickerField'
 import { formatDateNumber, parseDateNumber, yearRange } from '../../libs/dateValue'
 import type { DateRange } from '../../libs/controlValues'
 
-interface DateRangeFieldProps {
-  id: string
-  label?: string
+interface DateRangeFieldProps extends Omit<ControlProps, 'children' | 'group'> {
   value: DateRange
   placeholder?: string
   disabled?: boolean
   // View only: can be focused and copied, not changed.
   readOnly?: boolean
-  required?: boolean
-  error?: string
   minYear?: number
   maxYear?: number
-  style?: ComponentStyle
   onChange: (end: 'from' | 'to', value: number | null) => void
 }
 
 // Two date boxes, "ตั้งแต่ … ถึง …", under one label with one validation message.
 export default function DateRangeField({
-  id, label, value, placeholder = 'วว/ดด/ปปปป', disabled, readOnly, required, error, minYear, maxYear, style, onChange,
+  id, className, label, value, placeholder = 'วว/ดด/ปปปป', disabled, readOnly, required, error, minYear, maxYear, style,
+  onChange,
 }: DateRangeFieldProps) {
   // With an error, mark the empty end(s); if both are filled (end before start), mark both.
   const bothFilled = value.from !== null && value.to !== null
@@ -67,14 +62,12 @@ export default function DateRangeField({
   }
 
   return (
-    <Component style={style}>
-      {label && <div id={`${id}-label`} className="form-label">{label}{required && <RequiredMark />}</div>}
+    <Control id={id} className={className} label={label} style={style} required={required} error={error} group>
       <div id={id} role="group" aria-labelledby={label ? `${id}-label` : undefined} className="d-flex gap-2 align-items-start">
         {box('from', 'ตั้งแต่')}
         <span className="text-body-secondary" style={{ lineHeight: 'calc(1.5em + 0.75rem + 2px)' }}>ถึง</span>
         {box('to', 'ถึง')}
       </div>
-      <FieldError id={id} error={error} />
-    </Component>
+    </Control>
   )
 }

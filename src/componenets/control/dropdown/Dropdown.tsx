@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import Control from '../Control'
+import type { ControlProps } from '../Control'
 import OtherInput from '../OtherInput'
 import type { OtherInputProps } from '../OtherInput'
 import { invalidProps } from '../../libs/validation'
-import type { ComponentStyle } from '../../Component'
 import '../controls.css'
 
-interface DropdownProps {
-  id: string
-  label?: string
+interface DropdownProps extends Omit<ControlProps, 'children' | 'group'> {
   options: string[]
   value: number[]
   multiple?: boolean
@@ -21,9 +19,6 @@ interface DropdownProps {
   disabled?: boolean
   // Focusable, does not open (view only).
   readOnly?: boolean
-  required?: boolean
-  error?: string
-  style?: ComponentStyle
   onChange: (value: number[]) => void
 }
 
@@ -37,7 +32,8 @@ const placeholder = '-- เลือก --'
 
 // A div-based combobox/listbox so the whole design can be styled freely.
 export default function Dropdown({
-  id, label, options, value, multiple = false, clearable = true, disabled, readOnly, required, error, other, style, onChange,
+  id, className, label, options, value, multiple = false, clearable = true, disabled, readOnly, required, error, other, style,
+  onChange,
 }: DropdownProps) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
@@ -115,7 +111,7 @@ export default function Dropdown({
   }
 
   return (
-    <Control id={id} label={label} style={style} required={required} error={error}>
+    <Control id={id} className={className} label={label} style={style} required={required} error={error}>
       <div className="fs-dropdown" ref={rootRef}>
         <div
           id={id}

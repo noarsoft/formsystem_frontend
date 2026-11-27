@@ -39,6 +39,14 @@ export interface ControlRendererProps {
   onAction?: (config: ButtonConfig) => void
 }
 
+// accordion / steps hold typed nodes ('accordion_item' / 'step'); without `type` the walkers
+// (validateForm, schema) would skip their controls.
+function requireChildType(id: string, nodes: ControlConfig[], type: 'accordion_item' | 'step') {
+  for (const node of nodes) {
+    if (node.type !== type) throw new Error(`Control "${id}" can only contain "${type}" nodes (got "${String(node.type)}")`)
+  }
+}
+
 function renderChildren(
   controls: ControlConfig[],
   onChange: (controls: ControlConfig[]) => void,
@@ -377,6 +385,7 @@ export default function ControlRenderer({ config, onChange, onAction }: ControlR
       )
 
     case 'container':
+    case 'form':
       return (
         <Container id={config.id} className={`d-flex flex-column gap-${config.gap ?? 3}`} style={config.style}>
           {renderChildren(config.controls, (controls) => onChange({ ...config, controls }), onAction)}
@@ -420,19 +429,20 @@ export default function ControlRenderer({ config, onChange, onAction }: ControlR
       )
 
     case 'accordion':
+      requireChildType(id, config.controls, 'accordion_item')
       return (
         <Accordion
           id={id}
           style={config.style}
           onToggle={(index) => onChange(toggleAccordionItem(config, index))}
-          items={config.items.map((item, itemIndex) => ({
+          items={config.controls.map((item, itemIndex) => ({
             title: item.title,
             open: item.open ?? false,
             content: renderChildren(
               item.controls,
               (controls) => onChange({
                 ...config,
-                items: replaceAt(config.items, itemIndex, { ...item, controls }),
+                controls: replaceAt(config.controls, itemIndex, { ...item, controls }),
               }),
               onAction,
             ),
@@ -441,6 +451,7 @@ export default function ControlRenderer({ config, onChange, onAction }: ControlR
       )
 
     case 'steps': {
+      requireChildType(id, config.controls, 'step')
       const shown = visibleSteps(config, data)
       return (
         <Steps
@@ -448,14 +459,14 @@ export default function ControlRenderer({ config, onChange, onAction }: ControlR
           style={config.style}
           submitText={config.submit_text}
           onSubmit={() => onAction?.({ type: 'button', id: `${id}_submit`, text: config.submit_text ?? '' })}
-          pages={config.steps.map((step, index) => ({
+          pages={config.controls.map((step, index) => ({
             title: step.title,
             visible: shown.includes(index),
             // Read-only forms can be paged through freely.
             errors: formReadonly ? 0 : validateForm({ controls: step.controls }, data).length,
             content: renderChildren(
               step.controls,
-              (controls) => onChange({ ...config, steps: replaceAt(config.steps, index, { ...step, controls }) }),
+              (controls) => onChange({ ...config, controls: replaceAt(config.controls, index, { ...step, controls }) }),
               onAction,
             ),
           }))}

@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import FormBuilder from '../../componenets/libs/Formbuilder'
 import type { FormData, FormDocument } from '../../componenets/libs/controlTypes'
+import { formToSchema, schemaToForm } from '../../componenets/libs/schema'
 import { validateForm } from '../../componenets/libs/validation'
-import { commonProps, controlDocs, visibleIfExample } from './docs'
+import { commonProps, controlDocs, schemaExample, visibleIfExample } from './docs'
 import type { ControlDoc, PropDoc } from './docs'
 
 function PropTable({ props }: { props: PropDoc[] }) {
@@ -59,6 +60,63 @@ function ControlSection({ doc }: { doc: ControlDoc }) {
           <pre className="rounded mb-0" style={{ maxHeight: 320 }}>
             {JSON.stringify(form, null, 2)}
             {data && `\n\n// data\n${JSON.stringify(data, null, 2)}`}
+          </pre>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function SchemaSection() {
+  const generated = useMemo(() => schemaToForm(schemaExample), [])
+  const [form, setForm] = useState<FormDocument>(generated.form)
+  const [data, setData] = useState<FormData>(generated.data)
+
+  return (
+    <section id="doc-schema" className="mb-5">
+      <h3 className="h4 mt-4">Schema → form + data</h3>
+      <p>
+        schema คือ JSON ของฟอร์มที่แต่ละช่องมีแค่ <code>id</code> กับค่าเริ่มต้นใน <code>value</code> (ไม่ต้องเขียน{' '}
+        <code>databinding</code> และไม่ต้องเขียน data เอง) ส่งให้ <code>schemaToForm(schema, data?)</code> จาก{' '}
+        <code>libs/schema.ts</code> จะได้ <code>{'{ form, data }'}</code>: <code>form</code> คือ controls ที่เติม{' '}
+        <code>databinding</code> แล้ว และ <code>data</code> สร้างจาก <code>value</code> (ถ้าส่ง data เดิมมาด้วย ค่าเดิมชนะ)
+        ส่วน <code>formToSchema(form, data)</code> ย้อนกลับ: เอาค่าใน data ใส่คืนเป็น <code>value</code>{' '}
+        <code>schemaToData(schema, data?)</code> คืนเฉพาะ data
+      </p>
+      <ul>
+        <li>key ใน data = <code>databinding</code> ถ้าเขียนไว้ ไม่งั้นใช้ <code>id</code></li>
+        <li><code>date_range</code> ได้ key <code>{'{id}_from'}</code> และ <code>{'{id}_to'}</code> (ค่าจาก <code>value_from</code> / <code>value_to</code>)</li>
+        <li>แถวของ <code>matrix</code> ได้ key <code>{'{id}_1'}</code>, <code>{'{id}_2'}</code> ... (ค่าจาก <code>value</code> ของแถว)</li>
+        <li>ช่อง "อื่น ๆ" ของตัวเลือก (<code>{'other: {}'}</code>) ได้ key <code>{'{key}_other'}</code></li>
+        <li>control ที่ไม่มี <code>id</code> และไม่มี <code>databinding</code> (และ label, button, badge) ไม่ถูกผูก ค่าอยู่ใน <code>value</code> ตามเดิม</li>
+        <li>
+          container ทุกชนิดเก็บลูกใน <code>controls</code>: <code>container</code>, <code>grid</code>, <code>flex</code>, <code>card</code>{' '}
+          และ <code>accordion</code> / <code>steps</code> ที่ลูกต้องเป็น node <code>accordion_item</code> / <code>step</code> (มี <code>title</code> และ{' '}
+          <code>controls</code> ของตัวเอง) ทุก node ต้องมี <code>type</code> ไม่งั้นจะ throw <code>Unsupported control type</code>
+        </li>
+        <li>หน้า Demo และ Form Builder (แท็บ JSON) โหลด schema หรือ <code>{'{ "form", "data" }'}</code> ผ่าน <code>parseFormJson</code> และสร้าง control ใหม่ด้วยตัวเดียวกัน (<code>newSchemaControl</code> → <code>schemaToForm</code>)</li>
+      </ul>
+      <p>
+        ทุก component สืบจาก <code>Component</code> (จัดการ <code>id</code> และ <code>style</code> จาก JSON): ตัวที่ใส่ control อื่นสืบผ่าน{' '}
+        <code>Container</code> (grid, flex, card, accordion, steps) ตัวที่รับข้อมูลสืบผ่าน <code>Control</code> (label, ช่องแสดง <code>*</code> และข้อความ error)
+        ส่วน label, button, badge ใช้ <code>Component</code> ตรง ๆ
+      </p>
+      <div className="row g-3">
+        <div className="col-lg-4">
+          <h4 className="h6">schema (ใส่แค่ id + value)</h4>
+          <pre className="rounded mb-0" style={{ maxHeight: 420 }}>{JSON.stringify(schemaExample, null, 2)}</pre>
+        </div>
+        <div className="col-lg-4">
+          <h4 className="h6">ฟอร์มที่สร้างจาก schema (แก้ได้)</h4>
+          <div className="border rounded p-3">
+            <FormBuilder form={form} onChange={setForm} data={data} onDataChange={setData} />
+          </div>
+        </div>
+        <div className="col-lg-4">
+          <h4 className="h6">data และ formToSchema (อัปเดตตามที่กรอก)</h4>
+          <pre className="rounded mb-0" style={{ maxHeight: 420 }}>
+            {JSON.stringify(data, null, 2)}
+            {`\n\n// formToSchema(form, data)\n${JSON.stringify(formToSchema(form, data), null, 2)}`}
           </pre>
         </div>
       </div>
@@ -125,10 +183,10 @@ export default function ControlDocument() {
       <p>
         control ที่มี <code>databinding</code> จะอ่าน/เขียนค่าจาก <code>data</code> ที่ส่งให้{' '}
         <code>{'<FormBuilder data={data} onDataChange={setData} />'}</code> โดยค่าใน data ชนะ{' '}
-        <code>value</code> ใน schema เสมอ ถ้า key ไม่มีใน data หรือชนิดไม่ตรงจะ throw error
+        <code>value</code> ที่เขียนใน control เสมอ ถ้า key ไม่มีใน data หรือชนิดไม่ตรงจะ throw error
         ช่องข้อความใช้ <code>{'{ "type": "string", "value": "..." }'}</code> ส่วนตัวเลือกใช้{' '}
         <code>{'{ "type": "number", "is_array": 1, "options": [...], "value": [0, 1] }'}</code>{' '}
-        (<code>options</code> ใน data ชนะ <code>options</code> ใน schema) ส่วนวันที่ใช้{' '}
+        (<code>options</code> ใน data ชนะ <code>options</code> ใน control) ส่วนวันที่ใช้{' '}
         <code>{'{ "type": "number", "value": 25681118 }'}</code> เวลาใช้ <code>1430</code>{' '}
         และวันเวลาใช้ <code>256811181430</code>
       </p>
@@ -158,6 +216,8 @@ export default function ControlDocument() {
       </p>
 
       <VisibleIfSection />
+
+      <SchemaSection />
 
       <h3 className="h4 mt-4">Properties ที่ทุก control ใช้ร่วมกัน</h3>
       <PropTable props={commonProps} />

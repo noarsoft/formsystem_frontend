@@ -1,11 +1,9 @@
 import CalendarModal from '../date/CalendarModal'
 import PickerField from '../date/PickerField'
-import type { ComponentStyle } from '../../Component'
+import type { ControlProps } from '../Control'
 import { formatDateTimeNumber, parseDateTimeNumber, yearRange } from '../../libs/dateValue'
 
-interface DateTimeFieldProps {
-  id: string
-  label?: string
+interface DateTimeFieldProps extends Omit<ControlProps, 'children' | 'group'> {
   // YYYYMMDDHHMM in Buddhist Era (256811181430 = 18/11/2568 14:30), or null when empty.
   value: number | null
   placeholder?: string
@@ -15,16 +13,13 @@ interface DateTimeFieldProps {
   disabled?: boolean
   // View only: can be focused and copied, not changed.
   readOnly?: boolean
-  required?: boolean
-  error?: string
-  style?: ComponentStyle
   onChange: (value: number | null) => void
 }
 
 // Shows dd/mm/yyyy HH:mm in a box; the picker is the calendar plus hour/minute and "ตกลง".
 export default function DateTimeField({
-  id, label, value, placeholder = 'วว/ดด/ปปปป ชช:นน', minYear, maxYear, minuteStep, disabled, readOnly, required, error,
-  style, onChange,
+  id, className, label, value, placeholder = 'วว/ดด/ปปปป ชช:นน', minYear, maxYear, minuteStep, disabled, readOnly, required,
+  error, style, onChange,
 }: DateTimeFieldProps) {
   const parts = value === null ? null : parseDateTimeNumber(value)
   const range = yearRange(parts?.year, minYear, maxYear)
@@ -32,6 +27,7 @@ export default function DateTimeField({
   return (
     <PickerField
       id={id}
+      className={className}
       label={label}
       text={value === null ? null : formatDateTimeNumber(value)}
       placeholder={placeholder}

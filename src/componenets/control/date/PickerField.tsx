@@ -1,13 +1,11 @@
 import { useState } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
 import Control from '../Control'
+import type { ControlProps } from '../Control'
 import Button from '../button/Button'
-import type { ComponentStyle } from '../../Component'
 import { invalidProps } from '../../libs/validation'
 
-interface PickerFieldProps {
-  id: string
-  label?: string
+interface PickerFieldProps extends Omit<ControlProps, 'children' | 'group'> {
   // The formatted value, or null when empty (the placeholder is shown instead).
   text: string | null
   placeholder: string
@@ -16,21 +14,19 @@ interface PickerFieldProps {
   disabled?: boolean
   // View only: the box can be focused but does not open, and the button is hidden.
   readOnly?: boolean
-  required?: boolean
-  error?: string
   // For a box inside a group (date_range): no label of its own, red border without a message,
   // and aria-describedby pointing at the group's message.
   ariaLabel?: string
   invalid?: boolean
   describedBy?: string
-  style?: ComponentStyle
   // Renders the picker dialog; call close() when it is done.
   renderPicker: (close: () => void) => ReactNode
 }
 
 // Shared by date, time and datetime: a read-only box plus a button; either opens the picker.
 export default function PickerField({
-  id, label, text, placeholder, icon, disabled, readOnly, required, error, ariaLabel, invalid, describedBy, style, renderPicker,
+  id, className, label, text, placeholder, icon, disabled, readOnly, required, error, ariaLabel, invalid, describedBy, style,
+  renderPicker,
 }: PickerFieldProps) {
   const [open, setOpen] = useState(false)
 
@@ -51,7 +47,7 @@ export default function PickerField({
   }
 
   return (
-    <Control id={id} label={label} style={style} required={required} error={error}>
+    <Control id={id} className={className} label={label} style={style} required={required} error={error}>
       <div className="d-flex gap-2 align-items-start">
         <div
           id={id}

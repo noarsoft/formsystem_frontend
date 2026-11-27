@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import Container from '../../container/Container'
-import type { ComponentStyle } from '../../Component'
+import type { ComponentProps } from '../../Component'
 
 export interface AccordionItem {
   title: string
@@ -8,17 +8,16 @@ export interface AccordionItem {
   content: ReactNode
 }
 
-interface AccordionProps {
+interface AccordionProps extends Omit<ComponentProps, 'children'> {
   id: string
   items: AccordionItem[]
-  style?: ComponentStyle
   onToggle: (index: number) => void
 }
 
 // Open state is owned by the caller, so Bootstrap's JavaScript is not needed.
-export default function Accordion({ id, items, style, onToggle }: AccordionProps) {
+export default function Accordion({ id, className, items, style, onToggle }: AccordionProps) {
   return (
-    <Container id={id} className="accordion" style={style}>
+    <Container id={id} className={['accordion', className].filter(Boolean).join(' ')} style={style}>
       {items.map((item, index) => {
         const panelId = `${id}-panel-${index}`
         return (
