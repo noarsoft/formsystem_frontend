@@ -45,7 +45,7 @@
   content: '';
   width: 0.35rem;
   height: 0.65rem;
-  border: solid var(--cb-charcoal-ink);
+  border: solid var(--color-on-primary);
   border-width: 0 2px 2px 0;
   transform: translateY(-1px) rotate(45deg);
 }
@@ -55,7 +55,7 @@
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background: var(--cb-charcoal-ink);
+  background: var(--color-on-primary);
 }
 
 .fs-choice-list.is-invalid .fs-mark {
@@ -63,7 +63,7 @@
 }
 
 .fs-choice-item:focus-visible .fs-mark {
-  box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+  box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
 }
 
 .fs-dropdown {
@@ -77,8 +77,8 @@
 
 .fs-dropdown-toggle:focus-visible {
   outline: 0;
-  border-color: var(--cb-tangerine);
-  box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+  border-color: var(--color-focus-ring);
+  box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
 }
 
 .fs-dropdown-placeholder {
@@ -112,11 +112,11 @@
 }
 
 .fs-dropdown-item.is-selected {
-  color: var(--cb-accent-text);
+  color: var(--color-link);
   font-weight: 600;
 }
 
-/* Switch: off = white track with a Muted Text knob; on = Tangerine track, Charcoal Ink knob. */
+/* Switch colors are sourced from the active theme tokens. */
 .fs-switch {
   display: inline-flex;
   align-items: center;
@@ -131,7 +131,7 @@
   flex: none;
   width: 2.25rem;
   height: 1.25rem;
-  border: var(--bs-border-width) solid var(--cb-muted-text);
+  border: var(--bs-border-width) solid var(--color-text-muted);
   border-radius: 1.25rem;
   background: var(--bs-body-bg);
   transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
@@ -144,19 +144,19 @@
   width: 0.75rem;
   height: 0.75rem;
   border-radius: 50%;
-  background: var(--cb-muted-text);
+  background: var(--color-text-muted);
   transform: translateY(-50%);
   transition: left 0.15s, background-color 0.15s;
 }
 
 .fs-switch.is-checked .fs-switch-track {
-  background: var(--cb-tangerine);
-  border-color: var(--cb-tangerine);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 .fs-switch.is-checked .fs-switch-knob {
   left: calc(100% - 0.9375rem);
-  background: var(--cb-charcoal-ink);
+  background: var(--color-on-primary);
 }
 
 .fs-switch.is-invalid .fs-switch-track {
@@ -211,12 +211,12 @@
 .fs-rating.is-star .fs-rating-item {
   font-size: 1.75rem;
   line-height: 1;
-  color: var(--cb-muted-text);
+  color: var(--color-text-muted);
 }
 
 .fs-rating.is-star .fs-rating-item.is-on {
-  color: var(--cb-tangerine);
-  -webkit-text-stroke: 1px var(--cb-accent-text);
+  color: var(--color-primary);
+  -webkit-text-stroke: 1px var(--color-link);
 }
 
 .fs-rating.is-number .fs-rating-item {
@@ -225,21 +225,21 @@
   justify-content: center;
   min-width: 2.25rem;
   height: 2.25rem;
-  border: var(--bs-border-width) solid var(--cb-line-gray);
+  border: var(--bs-border-width) solid var(--color-outline-variant);
   border-radius: var(--bs-border-radius);
   background: var(--bs-body-bg);
   transition: background-color 0.15s, border-color 0.15s;
 }
 
 .fs-rating.is-number .fs-rating-item.is-on {
-  background: var(--cb-soft-tint-strong);
-  border-color: var(--cb-tangerine);
+  background: var(--color-primary-container);
+  border-color: var(--color-primary);
 }
 
 .fs-rating.is-number .fs-rating-item.is-checked {
-  background: var(--cb-tangerine);
-  border-color: var(--cb-tangerine);
-  color: var(--cb-charcoal-ink);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
   font-weight: 600;
 }
 
@@ -288,15 +288,15 @@
 
 .fs-matrix-head {
   padding-bottom: 0.25rem;
-  border-bottom: var(--bs-border-width) solid var(--cb-line-gray);
+  border-bottom: var(--bs-border-width) solid var(--color-outline-variant);
   font-size: 0.875em;
-  color: var(--cb-muted-text);
+  color: var(--color-text-muted);
   text-align: center;
 }
 
 .fs-matrix-row {
   padding: 0.5rem 0;
-  border-bottom: var(--bs-border-width) solid var(--cb-line-gray);
+  border-bottom: var(--bs-border-width) solid var(--color-outline-variant);
 }
 
 .fs-matrix-cell {
@@ -402,16 +402,16 @@
 .fs-steps-item {
   flex: 1 1 0;
   min-width: 0;
-  border-top: 3px solid var(--cb-line-gray);
+  border-top: 3px solid var(--color-outline-variant);
   padding-top: 0.5rem;
 }
 
 .fs-steps-item.is-done {
-  border-top-color: var(--cb-tangerine);
+  border-top-color: var(--color-primary);
 }
 
 .fs-steps-item.is-current {
-  border-top-color: var(--cb-tangerine);
+  border-top-color: var(--color-primary);
 }
 
 .fs-steps-button {
@@ -422,7 +422,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--cb-muted-text);
+  color: var(--color-text-muted);
   text-align: start;
 }
 
@@ -443,7 +443,7 @@
   justify-content: center;
   width: 1.75rem;
   height: 1.75rem;
-  border: var(--bs-border-width) solid var(--cb-line-gray);
+  border: var(--bs-border-width) solid var(--color-outline-variant);
   border-radius: 50%;
   font-size: 0.875rem;
 }
@@ -456,17 +456,17 @@
 
 .is-current .fs-steps-button,
 .is-done .fs-steps-button {
-  color: var(--cb-charcoal-ink);
+  color: var(--color-on-primary);
 }
 
 .is-current .fs-steps-number {
-  background: var(--cb-tangerine);
-  border-color: var(--cb-tangerine);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
   font-weight: 600;
 }
 
 .is-done .fs-steps-number {
-  border-color: var(--cb-tangerine);
+  border-color: var(--color-primary);
 }
 
 .fs-steps-compact {

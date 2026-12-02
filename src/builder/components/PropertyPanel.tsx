@@ -4,6 +4,7 @@ import { children } from '../../componenets/libs/controlTree'
 import type { ControlConfig, FormData, MatrixConfig } from '../../componenets/libs/controlTypes'
 import { gridProblem } from '../../componenets/libs/gridLayout'
 import type { GridPosition } from '../../componenets/libs/gridLayout'
+import { borderWithColorToken, resolveBorderColorToken, resolveColorToken, STYLE_COLOR_TOKENS } from '../../componenets/libs/componentStyle'
 
 // The grid a control sits in: its position is editable and checked against the grid.
 export interface GridContext {
@@ -34,8 +35,6 @@ const STYLE_FIELDS: { key: string, label: string, hint: string }[] = [
   { key: 'padding', label: 'Padding', hint: 'เช่น 8 หรือ 1rem' },
   { key: 'margin', label: 'Margin', hint: 'เช่น 0 0 1rem' },
   { key: 'font_size', label: 'ขนาดตัวอักษร', hint: 'เช่น 18 หรือ 1.2em' },
-  { key: 'color', label: 'สีตัวอักษร', hint: 'เช่น red หรือ #0d6efd' },
-  { key: 'border', label: 'เส้นขอบ', hint: 'เช่น 1px solid #ccc' },
 ]
 
 type Bag = Record<string, unknown>
@@ -113,6 +112,13 @@ function Select({ id, label, value, choices, onChange }: {
 
 const variantChoices: [string, string][] = VARIANTS.map((variant) => [variant, variant])
 const gapChoices: [string, string][] = [['', 'ค่าเริ่มต้น (3)'], ...GAPS.map((gap): [string, string] => [gap, gap])]
+const styleColorChoices: [string, string][] = [
+  ['', 'ค่าเริ่มต้นของธีม'],
+  ...STYLE_COLOR_TOKENS.map((token): [string, string] => [
+    `var(${token})`,
+    token.replace('--color-', '').replaceAll('-', ' '),
+  ]),
+]
 
 export default function PropertyPanel({ control, data, gridContext, onControlChange, onClose }: PropertyPanelProps) {
   // A rejected change (e.g. a grid size that would cut off a control) and why.
@@ -461,7 +467,7 @@ export default function PropertyPanel({ control, data, gridContext, onControlCha
         <>
           <Section title="คำถาม (Rows)">
             {matrix.rows.map((row, index) => (
-              <div key={index} className="mb-3" style={{ border: '1px solid #dee2e6', borderRadius: '4px', padding: '0.75rem' }}>
+              <div key={index} className="mb-3" style={{ border: '1px solid var(--color-outline-variant)', borderRadius: '4px', padding: '0.75rem' }}>
                 <TextInput
                   id={`prop-row-${index}`}
                   label={`คำถาม ${index + 1}`}
@@ -547,6 +553,21 @@ export default function PropertyPanel({ control, data, gridContext, onControlCha
       )}
 
       <Section title="สไตล์ (style)">
+        <Select
+          id="prop-style-color"
+          label="สีตัวอักษร"
+          value={resolveColorToken(style.color, '--color-text-base')}
+          choices={styleColorChoices}
+          onChange={(value) => setStyle('color', value)}
+        />
+        <Select
+          id="prop-style-border"
+          label="สีเส้นขอบ"
+          value={resolveBorderColorToken(style.border ?? style.boarder)}
+          choices={styleColorChoices}
+          onChange={(value) => setStyle('border', value ? borderWithColorToken(style.border ?? style.boarder, value) : '')}
+        />
+        <p className="property-field-hint">เลือกสีจาก Figma tokens เท่านั้น; สีอิสระเดิมจะถูกจับคู่กับ token ที่ใกล้เคียง</p>
         {STYLE_FIELDS.map((field) => (
           <TextInput
             key={field.key}
