@@ -81,7 +81,7 @@
   background: var(--color-surface-container-low);
   padding: 1rem;
   border-radius: 4px;
-  font-size: 0.875rem;
+  font-size: var(--text-body-s-size);
   overflow-x: auto;
 }
 
@@ -99,8 +99,8 @@
 }
 
 .palette-section h3 {
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: var(--text-body-s-size);
+  font-weight: var(--font-weight-bold);
   color: var(--color-text-muted);
   text-transform: uppercase;
   margin: 0 0 0.5rem;
@@ -132,7 +132,7 @@
 }
 
 .palette-item-icon {
-  font-size: 1.25rem;
+  font-size: var(--text-title-s-size);
   width: 24px;
   text-align: center;
 }
@@ -142,14 +142,14 @@
 }
 
 .palette-item-name {
-  font-weight: 500;
-  font-size: 0.875rem;
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-body-s-size);
   color: var(--color-text-strong);
   margin: 0;
 }
 
 .palette-item-desc {
-  font-size: 0.75rem;
+  font-size: var(--text-label-s-size);
   color: var(--color-text-muted);
   margin: 0;
 }
@@ -164,8 +164,8 @@
 }
 
 .dc-title {
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: var(--text-title-s-size);
+  font-weight: var(--font-weight-bold);
   margin: 0 0 1rem;
   padding-bottom: 0.75rem;
   border-bottom: 2px solid var(--color-outline-variant);
@@ -200,7 +200,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.8125rem;
+  font-size: var(--text-label-m-size);
 }
 
 .dc-node-name {
@@ -257,7 +257,7 @@
   border-radius: 6px;
   background: var(--color-surface-container);
   color: var(--color-text-muted);
-  font-size: 0.75rem;
+  font-size: var(--text-label-s-size);
   transition: all 0.15s;
 }
 
@@ -274,13 +274,13 @@
 
 .dc-hint {
   margin-top: 0.25rem;
-  font-size: 0.75rem;
+  font-size: var(--text-label-s-size);
   color: var(--color-text-muted);
 }
 
 /* Tree panel */
 .tree-panel {
-  font-size: 0.8125rem;
+  font-size: var(--text-label-m-size);
 }
 
 .tree-list {
@@ -348,7 +348,7 @@
 }
 
 .tree-type {
-  font-weight: 600;
+  font-weight: var(--font-weight-bold);
 }
 
 .tree-name {
@@ -399,8 +399,8 @@
   border: 1px solid var(--color-text-muted);
   border-radius: 999px;
   background: var(--color-surface);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: var(--text-label-s-size);
+  font-weight: var(--font-weight-bold);
   cursor: pointer;
 }
 
@@ -435,11 +435,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: 600;
+  font-weight: var(--font-weight-bold);
 }
 
 .fg-node-key {
-  font-size: 0.75rem;
+  font-size: var(--text-label-s-size);
 }
 
 .fg-handle {
@@ -487,15 +487,15 @@
 }
 
 .property-panel-title {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: var(--text-body-m-size);
+  font-weight: var(--font-weight-bold);
   margin: 0;
 }
 
 .property-panel-close {
   border: none;
   background: none;
-  font-size: 1.25rem;
+  font-size: var(--text-title-s-size);
   cursor: pointer;
   color: var(--color-text-muted);
   padding: 0;
@@ -523,8 +523,8 @@
 }
 
 .property-section-title {
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: var(--text-body-s-size);
+  font-weight: var(--font-weight-bold);
   color: var(--color-text-muted);
   text-transform: uppercase;
   margin: 0 0 0.5rem;
@@ -537,8 +537,8 @@
 }
 
 .property-field label {
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: var(--text-body-s-size);
+  font-weight: var(--font-weight-regular);
   color: var(--color-text-base);
   margin: 0;
 }
@@ -546,7 +546,7 @@
 .property-field input,
 .property-field select,
 .property-field textarea {
-  font-size: 0.875rem;
+  font-size: var(--text-body-s-size);
   padding: 0.5rem;
   border: 1px solid var(--color-outline);
   border-radius: 4px;
@@ -561,7 +561,7 @@
 }
 
 .property-field-hint {
-  font-size: 0.75rem;
+  font-size: var(--text-label-s-size);
   color: var(--color-text-muted);
   margin: 0;
 }
@@ -584,12 +584,12 @@
 }
 
 .property-empty-icon {
-  font-size: 3rem;
+  font-size: var(--text-head-s-size);
   margin-bottom: 1rem;
 }
 
 .property-empty-text {
-  font-size: 0.875rem;
+  font-size: var(--text-body-s-size);
 }
 
 /* Key Input Modal */
@@ -620,13 +620,13 @@
 }
 
 .key-modal-title {
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: var(--text-title-s-size);
+  font-weight: var(--font-weight-bold);
   margin: 0 0 0.5rem;
 }
 
 .key-modal-desc {
-  font-size: 0.875rem;
+  font-size: var(--text-body-s-size);
   color: var(--color-text-muted);
   margin: 0;
 }

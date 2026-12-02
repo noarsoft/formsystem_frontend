@@ -113,7 +113,7 @@
 
 .fs-dropdown-item.is-selected {
   color: var(--color-link);
-  font-weight: 600;
+  font-weight: var(--font-weight-bold);
 }
 
 /* Switch colors are sourced from the active theme tokens. */
@@ -209,7 +209,7 @@
 }
 
 .fs-rating.is-star .fs-rating-item {
-  font-size: 1.75rem;
+  font-size: var(--text-title-l-size);
   line-height: 1;
   color: var(--color-text-muted);
 }
@@ -240,7 +240,7 @@
   background: var(--color-primary);
   border-color: var(--color-primary);
   color: var(--color-on-primary);
-  font-weight: 600;
+  font-weight: var(--font-weight-bold);
 }
 
 .fs-rating.is-number.is-invalid .fs-rating-item {
@@ -289,7 +289,7 @@
 .fs-matrix-head {
   padding-bottom: 0.25rem;
   border-bottom: var(--bs-border-width) solid var(--color-outline-variant);
-  font-size: 0.875em;
+  font-size: var(--text-label-m-size);
   color: var(--color-text-muted);
   text-align: center;
 }
@@ -336,7 +336,7 @@
 
   .fs-matrix-question {
     margin-bottom: 0.25rem;
-    font-weight: 600;
+    font-weight: var(--font-weight-bold);
   }
 
   .fs-matrix-cell {
@@ -359,7 +359,7 @@
 
   .fs-matrix.is-many .fs-matrix-question {
     margin-bottom: 0.25rem;
-    font-weight: 600;
+    font-weight: var(--font-weight-bold);
   }
 
   .fs-matrix.is-many .fs-matrix-cell {
@@ -445,7 +445,7 @@
   height: 1.75rem;
   border: var(--bs-border-width) solid var(--color-outline-variant);
   border-radius: 50%;
-  font-size: 0.875rem;
+  font-size: var(--text-body-s-size);
 }
 
 .fs-steps-title {
@@ -462,7 +462,7 @@
 .is-current .fs-steps-number {
   background: var(--color-primary);
   border-color: var(--color-primary);
-  font-weight: 600;
+  font-weight: var(--font-weight-bold);
 }
 
 .is-done .fs-steps-number {
@@ -472,7 +472,7 @@
 .fs-steps-compact {
   display: none;
   margin-bottom: 1rem;
-  font-weight: 600;
+  font-weight: var(--font-weight-bold);
 }
 
 .fs-steps-page {

@@ -542,6 +542,328 @@
   }
 }
 
+/* Design System — Typography tokens
+ * Source: Figma 'Design System' > page 'Typography'
+ * Weights: Regular 400 / Bold 700 only. Never set letter-spacing on Thai text. */
+
+:root {
+  --font-heading: "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-code: "IBM Plex Mono", ui-monospace, monospace;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --letter-spacing-base: 0;
+
+  /* Head — ปก โปสเตอร์ สไลด์ hero */
+  --text-head-xl-size: 8rem;
+  --text-head-xl-line-height: 9.5rem;
+  --text-head-l-size: 6rem;
+  --text-head-l-line-height: 7rem;
+  --text-head-m-size: 4rem;
+  --text-head-m-line-height: 5rem;
+  --text-head-s-size: 3rem;
+  --text-head-s-line-height: 3.75rem;
+
+  /* Display — หัวหน้าเพจ ตัวเลข KPI */
+  --text-display-l-size: 2.5rem;
+  --text-display-l-line-height: 3.25rem;
+  --text-display-m-size: 2.25rem;
+  --text-display-m-line-height: 3rem;
+  --text-display-s-size: 2rem;
+  --text-display-s-line-height: 2.75rem;
+
+  /* Title — หัว section การ์ด modal */
+  --text-title-l-size: 1.75rem;
+  --text-title-l-line-height: 2.5rem;
+  --text-title-m-size: 1.5rem;
+  --text-title-m-line-height: 2.25rem;
+  --text-title-s-size: 1.25rem;
+  --text-title-s-line-height: 1.875rem;
+  --text-title-xs-size: 1.125rem;
+  --text-title-xs-line-height: 1.75rem;
+
+  /* Body — ข้อความสั้นในแอป (Bold = เน้นคำ) */
+  --text-body-l-size: 1.125rem;
+  --text-body-l-line-height: 1.75rem;
+  --text-body-m-size: 1rem;
+  --text-body-m-line-height: 1.625rem;
+  --text-body-s-size: 0.875rem;
+  --text-body-s-line-height: 1.375rem;
+
+  /* Paragraph — ข้อความยาว เช่น คำอธิบาย เนื้อหาบทความ */
+  --text-paragraph-l-size: 1.5rem;
+  --text-paragraph-l-line-height: 2.375rem;
+  --text-paragraph-m-size: 1.25rem;
+  --text-paragraph-m-line-height: 2rem;
+  --text-paragraph-s-size: 1rem;
+  --text-paragraph-s-line-height: 1.75rem;
+
+  /* Label — หัวช่องกรอก chip ป้าย */
+  --text-label-l-size: 1rem;
+  --text-label-l-line-height: 1.5rem;
+  --text-label-m-size: 0.875rem;
+  --text-label-m-line-height: 1.25rem;
+  --text-label-s-size: 0.75rem;
+  --text-label-s-line-height: 1.125rem;
+
+  /* Button — ข้อความบนปุ่ม (S/M/L = ปุ่ม sm/md/lg) */
+  --text-button-l-size: 1.125rem;
+  --text-button-l-line-height: 1.75rem;
+  --text-button-m-size: 1rem;
+  --text-button-m-line-height: 1.5rem;
+  --text-button-s-size: 0.875rem;
+  --text-button-s-line-height: 1.25rem;
+
+  /* Link — ลิงก์ในข้อความ (ขีดเส้นใต้เสมอ) */
+  --text-link-m-size: 1rem;
+  --text-link-m-line-height: 1.625rem;
+  --text-link-s-size: 0.875rem;
+  --text-link-s-line-height: 1.375rem;
+
+  /* Overline — หัวเล็กเหนือหัวข้อ (อังกฤษเป็นตัวพิมพ์ใหญ่อัตโนมัติ) */
+  --text-overline-m-size: 0.875rem;
+  --text-overline-m-line-height: 1.25rem;
+  --text-overline-s-size: 0.75rem;
+  --text-overline-s-line-height: 1.125rem;
+
+  /* Table Header — หัวคอลัมน์ตาราง */
+  --text-table-header-m-size: 0.875rem;
+  --text-table-header-m-line-height: 1.25rem;
+  --text-table-header-s-size: 0.75rem;
+  --text-table-header-s-line-height: 1.125rem;
+
+  /* Caption — ข้อความช่วยเหลือ เวลา หมายเหตุ */
+  --text-caption-m-size: 0.875rem;
+  --text-caption-m-line-height: 1.25rem;
+  --text-caption-s-size: 0.75rem;
+  --text-caption-s-line-height: 1.125rem;
+}
+
+/* Utility classes: .text-{group}-{size} (Regular) and add .is-bold for Bold */
+.text-head-xl {
+  font-family: var(--font-heading);
+  font-size: var(--text-head-xl-size);
+  line-height: var(--text-head-xl-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-head-l {
+  font-family: var(--font-heading);
+  font-size: var(--text-head-l-size);
+  line-height: var(--text-head-l-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-head-m {
+  font-family: var(--font-heading);
+  font-size: var(--text-head-m-size);
+  line-height: var(--text-head-m-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-head-s {
+  font-family: var(--font-heading);
+  font-size: var(--text-head-s-size);
+  line-height: var(--text-head-s-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-display-l {
+  font-family: var(--font-heading);
+  font-size: var(--text-display-l-size);
+  line-height: var(--text-display-l-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-display-m {
+  font-family: var(--font-heading);
+  font-size: var(--text-display-m-size);
+  line-height: var(--text-display-m-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-display-s {
+  font-family: var(--font-heading);
+  font-size: var(--text-display-s-size);
+  line-height: var(--text-display-s-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-title-l {
+  font-family: var(--font-heading);
+  font-size: var(--text-title-l-size);
+  line-height: var(--text-title-l-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-title-m {
+  font-family: var(--font-heading);
+  font-size: var(--text-title-m-size);
+  line-height: var(--text-title-m-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-title-s {
+  font-family: var(--font-heading);
+  font-size: var(--text-title-s-size);
+  line-height: var(--text-title-s-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-title-xs {
+  font-family: var(--font-heading);
+  font-size: var(--text-title-xs-size);
+  line-height: var(--text-title-xs-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-body-l {
+  font-family: var(--font-heading);
+  font-size: var(--text-body-l-size);
+  line-height: var(--text-body-l-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-body-m {
+  font-family: var(--font-heading);
+  font-size: var(--text-body-m-size);
+  line-height: var(--text-body-m-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-body-s {
+  font-family: var(--font-heading);
+  font-size: var(--text-body-s-size);
+  line-height: var(--text-body-s-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-paragraph-l {
+  font-family: var(--font-body);
+  font-size: var(--text-paragraph-l-size);
+  line-height: var(--text-paragraph-l-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-paragraph-m {
+  font-family: var(--font-body);
+  font-size: var(--text-paragraph-m-size);
+  line-height: var(--text-paragraph-m-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-paragraph-s {
+  font-family: var(--font-body);
+  font-size: var(--text-paragraph-s-size);
+  line-height: var(--text-paragraph-s-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-label-l {
+  font-family: var(--font-heading);
+  font-size: var(--text-label-l-size);
+  line-height: var(--text-label-l-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-label-m {
+  font-family: var(--font-heading);
+  font-size: var(--text-label-m-size);
+  line-height: var(--text-label-m-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-label-s {
+  font-family: var(--font-heading);
+  font-size: var(--text-label-s-size);
+  line-height: var(--text-label-s-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-button-l {
+  font-family: var(--font-heading);
+  font-size: var(--text-button-l-size);
+  line-height: var(--text-button-l-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-button-m {
+  font-family: var(--font-heading);
+  font-size: var(--text-button-m-size);
+  line-height: var(--text-button-m-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-button-s {
+  font-family: var(--font-heading);
+  font-size: var(--text-button-s-size);
+  line-height: var(--text-button-s-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-link-m {
+  font-family: var(--font-heading);
+  font-size: var(--text-link-m-size);
+  line-height: var(--text-link-m-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+  text-decoration: underline;
+}
+.text-link-s {
+  font-family: var(--font-heading);
+  font-size: var(--text-link-s-size);
+  line-height: var(--text-link-s-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+  text-decoration: underline;
+}
+.text-overline-m {
+  font-family: var(--font-heading);
+  font-size: var(--text-overline-m-size);
+  line-height: var(--text-overline-m-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+  text-transform: uppercase;
+}
+.text-overline-s {
+  font-family: var(--font-heading);
+  font-size: var(--text-overline-s-size);
+  line-height: var(--text-overline-s-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+  text-transform: uppercase;
+}
+.text-table-header-m {
+  font-family: var(--font-heading);
+  font-size: var(--text-table-header-m-size);
+  line-height: var(--text-table-header-m-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-table-header-s {
+  font-family: var(--font-heading);
+  font-size: var(--text-table-header-s-size);
+  line-height: var(--text-table-header-s-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-caption-m {
+  font-family: var(--font-heading);
+  font-size: var(--text-caption-m-size);
+  line-height: var(--text-caption-m-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.text-caption-s {
+  font-family: var(--font-heading);
+  font-size: var(--text-caption-s-size);
+  line-height: var(--text-caption-s-line-height);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-base);
+}
+.is-bold { font-weight: var(--font-weight-bold); }
+.text-code-m { font-family: var(--font-code); }  /* size/line-height not available in Figma page */
+
 /* Theme-aware RGB channels for framework compatibility. */
 :root {
   color-scheme: light;
@@ -560,13 +882,20 @@
   --color-error-rgb: 217, 48, 37;
   --color-info-rgb: 79, 130, 168;
 
-  font-family: system-ui, 'Segoe UI', sans-serif;
+  font-family: var(--font-body);
   color: var(--color-on-background);
   background: var(--color-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 
   /* Framework aliases point to the Figma semantic tokens. */
+  --bs-body-font-family: var(--font-body);
+  --bs-body-font-size: var(--text-body-m-size);
+  --bs-body-font-weight: var(--font-weight-regular);
+  --bs-body-line-height: var(--text-body-m-line-height);
+  --bs-font-weight-normal: var(--font-weight-regular);
+  --bs-font-weight-semibold: var(--font-weight-bold);
+  --bs-font-weight-bold: var(--font-weight-bold);
   --bs-body-color: var(--color-on-background);
   --bs-body-color-rgb: var(--color-on-background-rgb);
   --bs-body-bg: var(--color-background);
@@ -666,6 +995,72 @@
 
 body {
   margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body-m-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--text-body-m-line-height);
+  letter-spacing: var(--letter-spacing-base);
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-code);
+}
+
+h1,
+.h1 {
+  font: var(--font-weight-regular) var(--text-display-l-size)/var(--text-display-l-line-height) var(--font-heading);
+}
+
+h2,
+.h2 {
+  font: var(--font-weight-regular) var(--text-title-l-size)/var(--text-title-l-line-height) var(--font-heading);
+}
+
+h3,
+.h3 {
+  font: var(--font-weight-regular) var(--text-title-m-size)/var(--text-title-m-line-height) var(--font-heading);
+}
+
+h4,
+.h4 {
+  font: var(--font-weight-regular) var(--text-title-s-size)/var(--text-title-s-line-height) var(--font-heading);
+}
+
+h5,
+.h5 {
+  font: var(--font-weight-regular) var(--text-title-xs-size)/var(--text-title-xs-line-height) var(--font-heading);
+}
+
+h6,
+.h6 {
+  font: var(--font-weight-regular) var(--text-label-l-size)/var(--text-label-l-line-height) var(--font-heading);
+}
+
+.form-label,
+.form-check-label {
+  font-family: var(--font-heading);
+  font-size: var(--text-label-m-size);
+  line-height: var(--text-label-m-line-height);
+}
+
+.btn {
+  font-family: var(--font-heading);
+  font-size: var(--text-button-m-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--text-button-m-line-height);
+}
+
+.btn-sm {
+  font-size: var(--text-button-s-size);
+  line-height: var(--text-button-s-line-height);
+}
+
+.btn-lg {
+  font-size: var(--text-button-l-size);
+  line-height: var(--text-button-l-line-height);
 }
 
 /* Inputs use the Figma interaction tokens. */
